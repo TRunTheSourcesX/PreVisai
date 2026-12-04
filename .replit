@@ -1,0 +1,21 @@
+modules = ["nodejs-22"]
+run = "npm run dev"
+
+[nix]
+channel = "stable-25_05"
+
+[deployment]
+deploymentTarget = "static"
+build = ["npm", "run", "build"]
+publicDir = "dist"
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[userenv.shared]
+PUBLIC_APP_URL = "https://previstt.com"
+
+[[ports]]
+localPort = 5173
+externalPort = 80

@@ -1,0 +1,18 @@
+{
+  "name": "PreVis.ai — Social Cinematic Studio",
+  "short_name": "PreVis.ai",
+  "description": "Multi-agent AI cinematic pitch studio & live regional Shorts tournaments.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
