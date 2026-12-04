@@ -111,6 +111,9 @@ export interface CreatorProfile {
   region: RegionCode;
   city: string;
   avatarGradient: string;
+  avatarUrl?: string;
+  email?: string;
+  authProvider?: 'google' | 'email';
   followers: number;
   following: number;
   animationCredits: number;

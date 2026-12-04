@@ -15,6 +15,7 @@ to = "/index.html"
 
 [userenv.shared]
 PUBLIC_APP_URL = "https://previstt.com"
+VITE_GOOGLE_CLIENT_ID = "869963766302-1h7770klbk1e0a9u676163mtjpded33o.apps.googleusercontent.com"
 
 [[ports]]
 localPort = 5173

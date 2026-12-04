@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Clapperboard, Flame, Sparkles, Trophy } from 'lucide-react';
-import { AboutModal, AuthModal } from './components/AuthAboutModals';
+import { AboutModal, AuthModal, type GoogleProfilePayload } from './components/AuthAboutModals';
 import { ExploreView } from './components/ExploreView';
 import { FeedSidebar } from './components/FeedSidebar';
 import { PitchCard } from './components/PitchCard';
@@ -329,7 +329,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSignIn = (handle: string, name: string) => {
+  const handleSignIn = (handle: string, name: string, email?: string) => {
     setUserState((prev) => ({
       ...prev,
       signedIn: true,
@@ -337,9 +337,31 @@ export default function App() {
         ...prev.currentUser,
         handle,
         name: name || prev.currentUser.name,
+        email: email ?? prev.currentUser.email,
+        authProvider: 'email',
       },
     }));
     showToast(`Signed in as @${handle}`);
+  };
+
+  const handleGoogleSignIn = (profile: GoogleProfilePayload) => {
+    const cleanHandle = (profile.email.split('@')[0] || 'director')
+      .replace(/[^a-zA-Z0-9_]/g, '_')
+      .toLowerCase();
+    setUserState((prev) => ({
+      ...prev,
+      signedIn: true,
+      currentUser: {
+        ...prev.currentUser,
+        handle: cleanHandle,
+        name: profile.name,
+        email: profile.email,
+        avatarUrl: profile.picture,
+        authProvider: 'google',
+        verified: true,
+      },
+    }));
+    showToast(`Signed in with Google as ${profile.name}`);
   };
 
   const handleSignOut = () => {
@@ -617,6 +639,7 @@ export default function App() {
         currentUser={userState.currentUser}
         onClose={() => setAuthModalOpen(false)}
         onSignIn={handleSignIn}
+        onGoogleSignIn={handleGoogleSignIn}
         onSignOut={handleSignOut}
       />
 

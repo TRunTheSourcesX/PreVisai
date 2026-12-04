@@ -86,11 +86,20 @@ export function ProfileView({
       <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl sm:p-7">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <div className="previs-story-ring shrink-0 rounded-full p-[3px]">
-            <div
-              className={`flex h-20 w-20 items-center justify-center rounded-full border-4 border-slate-950 bg-gradient-to-tr ${profile.avatarGradient} text-2xl font-extrabold text-white sm:h-24 sm:w-24`}
-            >
-              {profile.name.slice(0, 2).toUpperCase()}
-            </div>
+            {profile.avatarUrl ? (
+              <img
+                src={profile.avatarUrl}
+                alt={profile.name}
+                referrerPolicy="no-referrer"
+                className="h-20 w-20 rounded-full border-4 border-slate-950 object-cover sm:h-24 sm:w-24"
+              />
+            ) : (
+              <div
+                className={`flex h-20 w-20 items-center justify-center rounded-full border-4 border-slate-950 bg-gradient-to-tr ${profile.avatarGradient} text-2xl font-extrabold text-white sm:h-24 sm:w-24`}
+              >
+                {profile.name.slice(0, 2).toUpperCase()}
+              </div>
+            )}
           </div>
 
           <div className="min-w-0 flex-1">

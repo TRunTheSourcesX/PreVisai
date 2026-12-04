@@ -156,11 +156,20 @@ export function SidebarNav({
             onClick={() => onSelectTab('profile')}
             className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition hover:bg-slate-900"
           >
-            <div
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr ${currentUser.avatarGradient} text-xs font-extrabold text-white`}
-            >
-              {currentUser.name.slice(0, 2).toUpperCase()}
-            </div>
+            {currentUser.avatarUrl ? (
+              <img
+                src={currentUser.avatarUrl}
+                alt={currentUser.name}
+                referrerPolicy="no-referrer"
+                className="h-9 w-9 shrink-0 rounded-full border border-indigo-400/50 object-cover"
+              />
+            ) : (
+              <div
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr ${currentUser.avatarGradient} text-xs font-extrabold text-white`}
+              >
+                {currentUser.name.slice(0, 2).toUpperCase()}
+              </div>
+            )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-slate-100">@{currentUser.handle}</p>
               <p className="truncate text-[11px] text-slate-400">
